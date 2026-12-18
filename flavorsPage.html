@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flavors Menu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    /* Top Banner with Food Background & Centered Logo */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background-image: url("Background.png");
+      background-size: cover;
+      background-position: center 22%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-banner img.brand-name {
+      max-height: 350px;
+      width: auto;
+      z-index: 2;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Red Navigation Bar */
+    .navbar {
+      background-color: #e62e2d;
+      width: 100%;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px 0 18px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-logo {
+      height: 35px;
+      width: auto;
+      display: block;
+      /* Helps blend the black background if using buffaloLogo.jpg directly */
+      mix-blend-mode: lighten;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s ease;
+    }
+
+    .navbar a:hover {
+      opacity: 0.85;
+    }
+
+    /* Dropdown styling for Menu and Order */
+    .dropdown {
+		position: relative;
+		display: inline-block;
+		padding: 12px 0; /* Expands the hover area vertically inside the navbar */
+	}
+
+	.dropdown-content {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		background-color: #ffffff;
+		min-width: 170px;
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+		border-radius: 4px;
+		z-index: 10;
+		padding: 6px 0;
+
+		/* Smooth hide/show with a slight delay so it doesn't vanish instantly */
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(4px);
+		transition: opacity 0.2s ease 0.15s, visibility 0.2s ease 0.15s, transform 0.2s ease 0.15s;
+	}
+
+	/* Invisible bridge covering any gap between the navbar and the dropdown */
+	.dropdown-content::before {
+		content: "";
+		position: absolute;
+		top: -12px;
+		left: 0;
+		width: 100%;
+		height: 12px;
+	}
+
+	.dropdown:hover .dropdown-content {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+		transition-delay: 0s; /* Opens immediately on hover */
+	}
+
+	.dropdown-content a {
+		color: #1d3f8a;
+		padding: 10px 16px;
+		display: block;
+		font-size: 15px;
+	}
+
+	.dropdown-content a:hover {
+		background-color: #f0f0f0;
+		opacity: 1;
+	}
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Main Blue Content Box */
+    .main-container {
+      padding: 16px 8%;
+    }
+
+    .content-box {
+  background-color: #0b41ad;
+  width: 100%;
+  min-height: 430px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 24px 32px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.flavor-left {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.flavor-chart-img {
+  width: auto;
+  max-width: 100%;
+  height: 700px;
+  display: block;
+}
+
+.flavor-right {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers both the preview frame and spice row */
+  justify-content: center;
+  gap: 16px;
+}
+
+.flavor-preview-frame {
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  background-color: #d9eefc;
+  overflow: hidden;
+}
+
+.flavor-preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.spice-row {
+  width: 100%;
+  max-width: 400px; /* Matches the exact width of the preview frame */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.spice-label {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.spice-box {
+  flex: 1;
+  min-height: 54px;
+  background-color: #ffffff;
+  border: 2px solid #1d3f8a;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 26px;
+}
+
+.spice-none {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333333;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 15px;
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .main-container {
+    padding: 16px 4%;
+  }
+  .content-box {
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+  }
+  .flavor-right {
+    width: 100%;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <header class="hero-banner">
+    <img src="BuffaloWings.png" alt="Buffalo's Wings N' Things" class="brand-name" />
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html">
+        <img src="buffaloLogo.png" alt="Buffalo Logo" class="nav-logo" />
+      </a>
+      <a href="index.html">Home</a>
+    </div>
+
+    <div class="dropdown">
+      <a href="#MENU">Menu &#9662;</a>
+      <div class="dropdown-content">
+        <a href="flavorsPage.html">Flavors of Chicken</a>
+        <a href="wholeMenu.html">Whole Menu</a>
+        <a href="dealsPage.html">Promo Deals</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="#order">Order &#9662;</a>
+      <div class="dropdown-content">
+        <a href="deliveryPage.html">Delivery</a>
+		<a href="pickupPage.html">Pickup</a>
+      </div>
+    </div>
+
+    <a href="locationsPage.html">Locations</a>
+    <a href="contactPage.html">Contact</a>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+    <section class="content-box">
+	<!-- Image Map Area -->
+	<div class="flavor-left">
+		<img
+		src="images/flavorChart.jpg"
+		alt="Your Favorite Flavor Experiences"
+		usemap="#flavor-map"
+		class="flavor-chart-img"
+		/>
+	</div>
+	
+	<!-- Image Area for each flavor-->
+	<map name="flavor-map">
+	<area
+		shape="rect"
+		coords="49,88,170,183"
+		alt="Armageddon"
+		data-img="images/armageddon.jpg"
+		data-spice="5"
+		data-spice-label="Extreme"
+	/>
+	<area
+		shape="rect"
+		coords="174,89,308,180"
+		alt="Nuclear"
+		data-img="images/nuclear.jpg"
+		data-spice="5"
+		data-spice-label="Extreme"
+	/>
+	<area
+		shape="rect"
+		coords="324,80,456,174"
+		alt="Firehouse Classic"
+		data-img="images/firehouse.jpg"
+		data-spice="4"
+		data-spice-label="Very Hot"
+	/>
+	<area
+		shape="rect"
+		coords="41,189,167,279"
+		alt="New York's Finest"
+		data-img="images/newYork.jpg"
+		data-spice="4"
+		data-spice-label="Very Hot"
+	/>
+	<area
+		shape="rect"
+		coords="189,186,305,280"
+		alt="The Rookie"
+		data-img="images/rookie.jpg"
+		data-spice="4"
+		data-spice-label="Very Hot"
+	/>
+	<area
+		shape="rect"
+		coords="325,183,453,275"
+		alt="Sriracha Garlic"
+		data-img="images/srirachaGarlic.jpg"
+		data-spice="3"
+		data-spice-label="Hot"
+	/>
+	<area
+		shape="rect"
+		coords="49,284,164,371"
+		alt="Jalapeno Cheddar"
+		data-img="images/jalapenoCheddar.jpg"
+		data-spice="3"
+		data-spice-label="Hot"
+	/>
+	<area
+		shape="rect"
+		coords="186,288,306,375"
+		alt="K-pop"
+		data-img="images/kpop.jpg"
+		data-spice="2"
+		data-spice-label="Mildly Hot"
+	/>
+	<area
+		shape="rect"
+		coords="325,286,446,375"
+		alt="Louisiana Cajun Spice"
+		data-img="images/louisiana.jpg"
+		data-spice="2"
+		data-spice-label="Mildly Hot"
+	/>
+	<area
+		shape="rect"
+		coords="49,380,167,473"
+		alt="Basil N' Garlic"
+		data-img="images/basilNgarlic.jpg"
+		data-spice="1"
+		data-spice-label="Mild"
+	/>
+	<area
+		shape="rect"
+		coords="183,382,311,466"
+		alt="Chipotle Lime"
+		data-img="images/chipotleLime.jpg"
+		data-spice="1"
+		data-spice-label="Mild"
+	/>
+	<area
+		shape="rect"
+		coords="323,381,443,472"
+		alt="Sweet Smoked Chipotle"
+		data-img="images/sweetSmokedChipotle.jpg"
+		data-spice="1"
+		data-spice-label="Mild"
+	/>
+	<area
+		shape="rect"
+		coords="41,487,173,579"
+		alt="Truffle Parmesan"
+		data-img="images/truffleParmesan.jpg"
+		data-spice="1"
+		data-spice-label="Mild"
+	/>
+	<area
+		shape="rect"
+		coords="186,481,307,573"
+		alt="Honey BBQ"
+		data-img="images/honeyBBQ.jpg"
+		data-spice="1"
+		data-spice-label="Mild"
+	/>
+	<area
+		shape="rect"
+		coords="332,481,444,570"
+		alt="Garlic Parmesan"
+		data-img="images/garlicParmesan.jpg"
+		data-spice="1"
+		data-spice-label="Mild"
+	/>
+	<area
+		shape="rect"
+		coords="36,587,177,676"
+		alt="Roasted Sesame"
+		data-img="images/roastedSesame.jpg"
+		data-spice="1"
+		data-spice-label="Mild"
+	/>
+	<area
+		shape="rect"
+		coords="183,591,309,675"
+		alt="Yangnyeom"
+		data-img="images/yangnyeom.jpg"
+		data-spice="1"
+		data-spice-label="Mild"
+	/>
+	<area
+		shape="rect"
+		coords="323,583,454,673"
+		alt="Creamy Salted Egg"
+		data-img="images/saltedEgg.jpg"
+		data-spice="1"
+		data-spice-label="Mild"
+	/>
+	</map>
+	
+	<div class="flavor-right">
+	<div class="flavor-preview-frame">
+		<img id="flavor-preview" src="BuffaloWings.png" alt="Flavor Preview" />
+	</div>
+
+	<div class="spice-row">
+    <div class="spice-label">SPICE<br />LEVEL:</div>
+    <div class="spice-box" id="spice-meter">
+      <!-- JavaScript renders the flame icons here -->
+    </div>
+	</div>
+	</div>
+    </section>
+  </main>
+
+<script>
+  const flavorPreview = document.getElementById("flavor-preview");
+  const spiceMeter = document.getElementById("spice-meter");
+  const flavorItems = document.querySelectorAll("area[data-spice]");
+
+  function renderSpice(level, label) {
+    const count = Math.max(0, parseInt(level, 10) || 0);
+    spiceMeter.innerHTML = "";
+
+    if (count === 0) {
+      spiceMeter.innerHTML = `<span class="spice-none">${label || "None"}</span>`;
+      return;
+    }
+
+    for (let i = 0; i < count; i++) {
+      const flame = document.createElement("span");
+      flame.textContent = "🔥";
+      spiceMeter.appendChild(flame);
+    }
+  }
+
+  flavorItems.forEach((item) => {
+    item.addEventListener("mouseenter", () => {
+      const imgSrc = item.getAttribute("data-img");
+      const spiceLevel = item.getAttribute("data-spice");
+      const spiceLabel = item.getAttribute("data-spice-label");
+
+      if (imgSrc) {
+        flavorPreview.src = imgSrc;
+      }
+      renderSpice(spiceLevel, spiceLabel);
+    });
+  });
+
+  // Default state on load (1 flame, matching your mockup)
+  renderSpice(1, "Mild");
+</script>
+</body>
+</html>
+
+<!-- By Xeon U. Coronado -->

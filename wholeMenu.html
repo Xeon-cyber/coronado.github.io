@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whole Menu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    /* Top Banner with Food Background & Centered Logo */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background-image: url("Background.png");
+      background-size: cover;
+      background-position: center 22%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-banner img.brand-name {
+      max-height: 350px;
+      width: auto;
+      z-index: 2;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Red Navigation Bar */
+    .navbar {
+      background-color: #e62e2d;
+      width: 100%;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px 0 18px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-logo {
+      height: 35px;
+      width: auto;
+      display: block;
+      /* Helps blend the black background if using buffaloLogo.jpg directly */
+      mix-blend-mode: lighten;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s ease;
+    }
+
+    .navbar a:hover {
+      opacity: 0.85;
+    }
+
+    /* Dropdown styling for Menu and Order */
+    .dropdown {
+		position: relative;
+		display: inline-block;
+		padding: 12px 0; /* Expands the hover area vertically inside the navbar */
+	}
+
+	.dropdown-content {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		background-color: #ffffff;
+		min-width: 170px;
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+		border-radius: 4px;
+		z-index: 10;
+		padding: 6px 0;
+
+		/* Smooth hide/show with a slight delay so it doesn't vanish instantly */
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(4px);
+		transition: opacity 0.2s ease 0.15s, visibility 0.2s ease 0.15s, transform 0.2s ease 0.15s;
+	}
+
+	/* Invisible bridge covering any gap between the navbar and the dropdown */
+	.dropdown-content::before {
+		content: "";
+		position: absolute;
+		top: -12px;
+		left: 0;
+		width: 100%;
+		height: 12px;
+	}
+
+	.dropdown:hover .dropdown-content {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+		transition-delay: 0s; /* Opens immediately on hover */
+	}
+
+	.dropdown-content a {
+		color: #1d3f8a;
+		padding: 10px 16px;
+		display: block;
+		font-size: 15px;
+	}
+
+	.dropdown-content a:hover {
+		background-color: #f0f0f0;
+		opacity: 1;
+	}
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Centered Blue Menu Card */
+.main-container {
+  padding: 20px 4%;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-card {
+  background-color: #0b41ad;
+  width: 100%;
+  max-width: 1000px;
+  border-radius: 10px;
+  padding: 26px 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.category-block {
+  margin-bottom: 14px;
+}
+
+.category-block:last-child {
+  margin-bottom: 0;
+}
+
+.category-block h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: 0.2px;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2.5px red;
+}
+
+/* 2x2 Item Table Styling */
+.item-table {
+  width: 100%;
+  border-collapse: collapse;
+  padding-left: 16px;
+}
+
+.item-table td {
+  width: 50%;
+  padding: 3px 8px 3px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+/* Adds a clean bullet dot before each table item */
+.item-table td::before {
+  content: "•";
+  position: absolute;
+  left: 4px;
+  color: #ffffff;
+}
+
+.item-table td:hover {
+  color: #ffd54f;
+  transform: translateX(3px);
+}
+
+.item-table td:hover::before {
+  color: #ffd54f;
+}
+
+/* Right Column: Image Frame + Bottom Category */
+.menu-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.preview-frame {
+  width: 100%;
+  height: 400px;
+  background-color: #d9eefc;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+/* Stack columns on mobile */
+@media (max-width: 650px) {
+  .menu-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Header Banner -->
+  <header class="hero-banner">
+    <img src="BuffaloWings.png" alt="Buffalo's Wings N' Things" class="brand-name" />
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html">
+        <img src="buffaloLogo.png" alt="Buffalo Logo" class="nav-logo" />
+      </a>
+      <a href="index.html">Home</a>
+    </div>
+
+    <div class="dropdown">
+      <a href="#MENU">Menu &#9662;</a>
+      <div class="dropdown-content">
+        <a href="flavorsPage.html">Flavors of Chicken</a>
+        <a href="wholeMenu.html">Whole Menu</a>
+        <a href="dealsPage.html">Promo Deals</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="#order">Order &#9662;</a>
+      <div class="dropdown-content">
+        <a href="deliveryPage.html">Delivery</a>
+		<a href="pickupPage.html">Pickup</a>
+      </div>
+    </div>
+
+    <a href="locationsPage.html">Locations</a>
+    <a href="contactPage.html">Contact</a>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+  <section class="menu-card">
+  <!-- Left Column: 8 Categories -->
+  <div class="menu-left">
+    <div class="category-block">
+      <h3>Golden Poppers</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/poppers.jpeg">Golden Poppers (Go Solo)</td>
+          <td data-img="images/poppersDouble.jpeg">Golden Poppers (Make it Double)</td>
+        </tr>
+        <tr>
+          <td data-img="images/poppersTriple.jpeg">Golden Poppers (Triple Sampler)</td>
+          <td data-img="images/poppersRice.jpeg">Golden Poppers with Rice</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="category-block">
+      <h3>Champion Buffalo Wings</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/wings.jpeg">Champion Buffalo Wings (Go Solo)</td>
+          <td data-img="images/wingsDouble.jpeg">Champion Buffalo Wings (Make it Double)</td>
+        </tr>
+        <tr>
+          <td data-img="images/wingsTriple.jpeg">Champion Buffalo Wings (Triple Sampler)</td>
+          <td data-img="images/wingsTray.jpeg">Champion Buffalo Wings (Flavor Tray)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="category-block">
+      <h3>Original Chicken Fingers</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/fingers.jpeg">Original Chicken Fingers (Go Solo)</td>
+          <td data-img="images/fingersDouble.jpeg">Original Chicken Fingers (Make it Double)</td>
+        </tr>
+        <tr>
+          <td data-img="images/fingersTriple.jpeg">Original Chicken Fingers (Triple Sampler)</td>
+          <td data-img="images/fingersTray.jpeg">Original Chicken Fingers (Flavor Tray)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="category-block">
+      <h3>Boneless Chicken</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/boneless.jpeg">Boneless Chicken (Go Solo)</td>
+          <td data-img="images/bonelessDouble.jpeg">Boneless Chicken (Make it Double)</td>
+        </tr>
+        <tr>
+          <td data-img="images/bonelessTriple.jpeg">Boneless Chicken (Triple Sampler)</td>
+          <td data-img="images/bonelessTray.jpeg">Boneless Chicken (Flavor Tray)</td>
+        </tr>
+      </table>
+    </div>
+	
+	<div class="category-block">
+      <h3>Rice Meals</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/mealA.jpeg">Homerun Meal A</td>
+          <td data-img="images/southChickPlate.jpeg">Southern Fried Chicken Plate</td>
+        </tr>
+        <tr>
+          <td data-img="images/mealB.jpeg">Homerun Meal B</td>
+          <td data-img="images/salisburySteak.jpeg">1-pc Homestyle Salisbury Steak</td>
+        </tr>
+		<tr>
+          <td data-img="images/mealC.jpeg">Homerun Meal C</td>
+		  <td data-img="images/2salisburySteak.jpeg">2-pc Homestyle Salisbury Steak</td>
+        </tr>
+      </table>
+    </div>
+	
+	<div class="category-block">
+      <h3>Sandwiches & Burger</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/southChickSandwich.jpeg">Classic Southern Fried Chicken Sandwich</td>
+          <td data-img="images/cheeseburger.jpeg">Classic Cheeseburger</td>
+        </tr>
+        <tr>
+          <td data-img="images/southChickSandwFries.jpeg">Classic Southern Fried Chicken Sandwich with Thick Cut Fries</td>
+          <td data-img="images/cheeseburgerWFries.jpeg">Classic Cheeseburger with Thick Cut Fries</td>
+        </tr>
+		<tr>
+          <td data-img="images/libertySouthChickSandwich.jpeg">Libery Southern Fried Chicken Sandwich</td>
+		  <td data-img="images/NYcheeseburger.jpeg">NY-style Cheeseburger</td>
+        </tr>
+		<tr>
+          <td data-img="images/libertySouthChickSandwFries.jpeg">Libery Southern Fried Chicken Sandwich with Thick Cut Fries</td>
+		  <td data-img="images/NYcheeseburgerWFries.jpeg">NY-style Cheeseburger with Thick Cut Fries</td>
+        </tr>
+      </table>
+    </div>
+	
+	<div class="category-block">
+      <h3>South of the Border</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/burrito.jpeg">Chicken Burrito</td>
+          <td data-img="images/quesadilla.jpeg">Chicken Quesadilla</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Right Column: Image Frame + 4 Categories -->
+  <div class="menu-right">
+    <div class="preview-frame">
+      <img id="product-preview" src="BuffaloWings.png" alt="Product Preview" />
+    </div>
+
+    <div class="category-block">
+      <h3>Appetizers to Share</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/chiliNcheeseNachos.jpeg">Chili N' Cheese Nachos</td>
+          <td data-img="images/waffleFries.jpeg">Basket of Waffle Cut Fries</td>
+        </tr>
+        <tr>
+          <td data-img="images/baconCheeseWaffleFries.jpeg">Bacon N' Cheese Waffle Cut Fries</td>
+          <td data-img="images/thickFries.jpeg">Basket of Thick Cut Fries</td>
+        </tr>
+		<tr>
+          <td data-img="images/cheeseThickFries.jpeg">Cheesy Thick Cut Fries</td>
+          <td data-img="images/chiliNcheeseFries.jpeg">Chili N' Cheese Thick Cut Fries</td>
+        </tr>
+      </table>
+    </div>
+	
+	<div class="category-block">
+      <h3>Pasta for Sharing</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/mushroomNbaconPasta.jpeg">Creamy Mushroom N' Bacon Pasta</td>
+          <td data-img="images/stroganoffPasta.jpeg">Beef Stroganoff Pasta</td>
+        </tr>
+        <tr>
+          <td data-img="images/macNcheese.jpeg">Texas Mac N' Cheese</td>
+        </tr>
+      </table>
+    </div>
+	
+	<div class="category-block">
+      <h3>Extras & Sides</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/dirtyRice.jpeg">Dirty Rice</td>
+		  <td data-img="images/dirtyRicePlatter.jpeg">Dirty Rice Platter</td>
+          <td data-img="images/rice.jpeg">Steamed White Rice</td>
+		  <td data-img="images/ricePlatter.jpeg">Steamed White Rice Platter</td>
+        </tr>
+        <tr>
+          <td data-img="images/salsaDip.jpeg">Salsa</td>
+          <td data-img="images/janeDip.jpeg">Jane Sauce</td>
+		  <td data-img="images/gravyDip.jpeg">Country Gravy</td>
+		  <td data-img="images/cheeseDip.jpeg">Cheese Sauce</td>
+        </tr>
+		<tr>
+          <td data-img="images/chiliDip.jpeg">Texas Chili</td>
+          <td data-img="images/bleuCheeseDip.jpeg">Blue Cheese Dip</td>
+		  <td data-img="images/ranchDip.jpeg">Garlic Ranch Dip</td>
+		  <td data-img="images/coleslaw.jpeg">Coleslaw</td>
+        </tr>
+      </table>
+    </div>
+	
+	<div class="category-block">
+      <h3>Beverages</h3>
+      <table class="item-table">
+        <tr>
+          <td data-img="images/water.jpeg">Bottled Water</td>
+          <td data-img="images/soda.jpeg">Soda in Can</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  </section>
+</main>
+</body>
+<script>
+    const previewImg = document.getElementById("product-preview");
+    const menuItems = document.querySelectorAll(".item-table td");
+
+    menuItems.forEach((item) => {
+      item.addEventListener("mouseenter", () => {
+        const newSrc = item.getAttribute("data-img");
+        if (newSrc) {
+          previewImg.src = newSrc;
+        }
+      });
+    });
+  </script>
+</html>
+
+<!-- By Xeon U. Coronado -->

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank you</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    /* Top Banner with Food Background & Centered Logo */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background-image: url("Background.png");
+      background-size: cover;
+      background-position: center 22%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-banner img.brand-name {
+      max-height: 350px;
+      width: auto;
+      z-index: 2;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Red Navigation Bar */
+    .navbar {
+      background-color: #e62e2d;
+      width: 100%;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px 0 18px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-logo {
+      height: 35px;
+      width: auto;
+      display: block;
+      /* Helps blend the black background if using buffaloLogo.jpg directly */
+      mix-blend-mode: lighten;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s ease;
+    }
+
+    .navbar a:hover {
+      opacity: 0.85;
+    }
+
+    /* Dropdown styling for Menu and Order */
+    .dropdown {
+		position: relative;
+		display: inline-block;
+		padding: 12px 0; /* Expands the hover area vertically inside the navbar */
+	}
+
+	.dropdown-content {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		background-color: #ffffff;
+		min-width: 170px;
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+		border-radius: 4px;
+		z-index: 10;
+		padding: 6px 0;
+
+		/* Smooth hide/show with a slight delay so it doesn't vanish instantly */
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(4px);
+		transition: opacity 0.2s ease 0.15s, visibility 0.2s ease 0.15s, transform 0.2s ease 0.15s;
+	}
+
+	/* Invisible bridge covering any gap between the navbar and the dropdown */
+	.dropdown-content::before {
+		content: "";
+		position: absolute;
+		top: -12px;
+		left: 0;
+		width: 100%;
+		height: 12px;
+	}
+
+	.dropdown:hover .dropdown-content {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+		transition-delay: 0s; /* Opens immediately on hover */
+	}
+
+	.dropdown-content a {
+		color: #1d3f8a;
+		padding: 10px 16px;
+		display: block;
+		font-size: 15px;
+	}
+
+	.dropdown-content a:hover {
+		background-color: #f0f0f0;
+		opacity: 1;
+	}
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Styles the centered royal-blue thank you card */
+    .thankyou-box {
+      background-color: #0b41ad; /* Matches the royal blue theme */
+      color: #ffffff; /* Makes text white */
+      width: 100%; /* Stretches across available width */
+      max-width: 600px; /* Limits the box width */
+      margin: 16px auto; /* Centers the box horizontally */
+      border-radius: 14px; /* Rounds the corners */
+      padding: 50px 30px; /* Adds inner spacing */
+      text-align: center; /* Centers all text and the button */
+    }
+
+    /* Styles the main "Thank You!" heading */
+    .thankyou-box h1 {
+      font-size: 32px; /* Makes the heading large */
+      margin-bottom: 14px; /* Adds space below the heading */
+    }
+
+    /* Styles the short message paragraph */
+    .thankyou-box p {
+      font-size: 16px; /* Sets readable paragraph size */
+      margin-bottom: 28px; /* Adds space before the Back button */
+      line-height: 1.5; /* Adds breathing room between lines */
+    }
+
+    /* Styles the link button that returns to contact.html */
+    .back-btn {
+      display: inline-block; /* Lets padding apply cleanly to the <a> link */
+      background-color: #ffffff; /* Gives the button a white background */
+      color: #003893; /* Makes the button text royal blue */
+      text-decoration: none; /* Removes the default link underline */
+      font-weight: 700; /* Makes the button text bold */
+      padding: 10px 26px; /* Adds inner padding around the text */
+      border-radius: 999px; /* Gives the button pill-shaped rounded edges */
+    }
+
+    /* Changes button appearance on mouse hover */
+    .back-btn:hover {
+      background-color: #e6ecf5; /* Lightly dims the white background on hover */
+    }
+  </style>
+</head>
+<body>
+
+	<!-- Header Banner -->
+  <header class="hero-banner">
+    <img src="BuffaloWings.png" alt="Buffalo's Wings N' Things" class="brand-name" />
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html">
+        <img src="buffaloLogo.png" alt="Buffalo Logo" class="nav-logo" />
+      </a>
+      <a href="index.html">Home</a>
+    </div>
+
+    <div class="dropdown">
+      <a href="#MENU">Menu &#9662;</a>
+      <div class="dropdown-content">
+        <a href="flavorsPage.html">Flavors of Chicken</a>
+        <a href="wholeMenu.html">Whole Menu</a>
+        <a href="dealsPage.html">Promo Deals</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="#order">Order &#9662;</a>
+      <div class="dropdown-content">
+        <a href="deliveryPage.html">Delivery</a>
+		<a href="pickupPage.html">Pickup</a>
+      </div>
+    </div>
+
+    <a href="locationsPage.html">Locations</a>
+    <a href="contactPage.html">Contact</a>
+  </nav>
+	
+	<!-- Thank you Message Box -->
+  <div class="thankyou-box">
+    <h1>Thank You!</h1>
+    <p>We received your message. Our team appreciates your feedback and will get back to you soon.</p>
+    <a href="homePage.html" class="back-btn">Back to Home Page</a>
+  </div>
+
+</body>
+</html>
+
+<!-- By Xeon U. Coronado -->

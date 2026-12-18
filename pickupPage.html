@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pickup - Buffalo's Wings N' Things</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    /* Top Banner with Food Background & Centered Logo */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background-image: url("Background.png");
+      background-size: cover;
+      background-position: center 22%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-banner img.brand-name {
+      max-height: 350px;
+      width: auto;
+      z-index: 2;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Red Navigation Bar */
+    .navbar {
+      background-color: #e62e2d;
+      width: 100%;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px 0 18px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-logo {
+      height: 35px;
+      width: auto;
+      display: block;
+      mix-blend-mode: lighten;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s ease;
+    }
+
+    .navbar a:hover {
+      opacity: 0.85;
+    }
+
+    /* Dropdown styling for Menu and Order */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+      padding: 12px 0;
+    }
+
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #ffffff;
+      min-width: 170px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+      z-index: 10;
+      padding: 6px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease 0.15s, visibility 0.2s ease 0.15s, transform 0.2s ease 0.15s;
+    }
+
+    .dropdown-content::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 0;
+      width: 100%;
+      height: 12px;
+    }
+
+    .dropdown:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition-delay: 0s;
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: #1d3f8a;
+      padding: 10px 16px;
+      display: block;
+      font-size: 15px;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f0f0f0;
+      opacity: 1;
+    }
+
+    /* Main Blue Content Box */
+    .main-container {
+      padding: 20px 8%;
+    }
+
+    .content-box {
+      background-color: #0b41ad;
+      width: 100%;
+      min-height: 430px;
+      border-radius: 8px;
+      padding: 30px 4%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-title {
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 4px red;
+      text-align: center;
+    }
+
+    /* White Form Card Inside Blue Box */
+    .form-card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 960px;
+      border-radius: 12px;
+      padding: 32px 36px;
+      color: #222222;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      text-align: left;
+    }
+
+    .form-section {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .form-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 16px;
+    }
+
+    .form-section h2 {
+      color: #0b41ad;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-section h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 20px;
+      background-color: #e62e2d;
+      border-radius: 3px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333333;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="tel"],
+    .form-group input[type="time"],
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cccccc;
+      border-radius: 6px;
+      font-size: 15px;
+      color: #222222;
+      background-color: #fafafa;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #0b41ad;
+      background-color: #ffffff;
+    }
+
+    .helper-text {
+      font-size: 12px;
+      color: #666666;
+    }
+
+    /* Order Items Rows */
+    .order-rows-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .order-row {
+      display: grid;
+      grid-template-columns: 2fr 1.6fr 80px 110px 38px;
+      gap: 10px;
+      align-items: end;
+      background-color: #f8f9fc;
+      border: 1px solid #d9e2f3;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .order-row label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1d3f8a;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .order-row select,
+    .order-row input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid #cccccc;
+      border-radius: 5px;
+      font-size: 14px;
+      background-color: #ffffff;
+    }
+
+    .price-display {
+      padding: 9px 10px;
+      background-color: #eef2fb;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0b41ad;
+      text-align: center;
+      border: 1px dashed #9fb3df;
+    }
+
+    .btn-remove {
+      background-color: #e62e2d;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      height: 36px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-remove:hover {
+      background-color: #c22221;
+    }
+
+    .btn-add-item {
+      margin-top: 12px;
+      background-color: #ffffff;
+      color: #0b41ad;
+      border: 2px solid #0b41ad;
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add-item:hover {
+      background-color: #0b41ad;
+      color: #ffffff;
+    }
+
+    /* Payment Radio Options */
+    .payment-options {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .payment-card {
+      flex: 1;
+      min-width: 200px;
+      border: 2px solid #d9e2f3;
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background-color: #fafafa;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .payment-card:hover {
+      border-color: #0b41ad;
+    }
+
+    .payment-card input[type="radio"] {
+      accent-color: #e62e2d;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .payment-card .pay-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #222222;
+    }
+
+    .payment-card .pay-sub {
+      font-size: 12px;
+      color: #666666;
+    }
+
+    /* Updates Checkbox */
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #333333;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      accent-color: #0b41ad;
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Summary & Submit Bar */
+    .order-summary {
+      background-color: #f4f7fc;
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      border: 1.5px solid #d0dcf5;
+    }
+
+    .order-summary .total-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #333333;
+    }
+
+    .order-summary .total-amount {
+      font-size: 22px;
+      font-weight: 800;
+      color: #e62e2d;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: #e62e2d;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(230, 46, 45, 0.3);
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #cc2221;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    /* Confirmation Banner */
+    .confirmation-box {
+      display: none;
+      margin-top: 20px;
+      background-color: #e9f7ef;
+      border: 2px solid #2e7d32;
+      color: #1b5e20;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 15px;
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .main-container {
+        padding: 16px 4%;
+      }
+      .form-card {
+        padding: 20px 18px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .order-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .order-row > div:nth-child(1),
+      .order-row > div:nth-child(2) {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <header class="hero-banner">
+    <img src="BuffaloWings.png" alt="Buffalo's Wings N' Things" class="brand-name" />
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html">
+        <img src="buffaloLogo.png" alt="Buffalo Logo" class="nav-logo" />
+      </a>
+      <a href="index.html">Home</a>
+    </div>
+
+    <div class="dropdown">
+      <a href="#MENU">Menu &#9662;</a>
+      <div class="dropdown-content">
+        <a href="flavorsPage.html">Flavors of Chicken</a>
+        <a href="wholeMenu.html">Whole Menu</a>
+        <a href="dealsPage.html">Promo Deals</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="#order">Order &#9662;</a>
+      <div class="dropdown-content">
+        <a href="deliveryPage.html">Delivery</a>
+        <a href="pickupPage.html">Pickup</a>
+      </div>
+    </div>
+
+    <a href="locationsPage.html">Locations</a>
+    <a href="contactPage.html">Contact</a>
+  </nav>
+
+  <!-- Main Blue Container Box -->
+  <main class="main-container">
+    <section class="content-box">
+      <h1 class="page-title">PICKUP ORDER FORM</h1>
+
+      <!-- White Form Card -->
+      <form class="form-card" id="pickup-form">
+
+        <!-- 1. Customer & Pickup Details -->
+        <div class="form-section">
+          <h2>Customer &amp; Pickup Details</h2>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="customer-name">Full Name *</label>
+              <input type="text" id="customer-name" name="customerName" placeholder="Juan Dela Cruz" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customer-email">Email Address *</label>
+              <input type="email" id="customer-email" name="customerEmail" placeholder="juan@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customer-phone">Phone Number *</label>
+              <input type="tel" id="customer-phone" name="customerPhone" placeholder="09XX-XXX-XXXX" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pickup-branch">Pickup Branch *</label>
+              <select id="pickup-branch" name="pickupBranch" required>
+                <option value="">-- Select a Branch --</option>
+
+                <optgroup label="Pasay &amp; Parañaque">
+                  <option value="Mall of Asia, MAAX Building, Pasay City">Mall of Asia, MAAX Building, Pasay City</option>
+                  <option value="Newport Mall, Pasay City">Newport Mall, Pasay City</option>
+                  <option value="PITX, Parañaque City">PITX, Parañaque City</option>
+                  <option value="SM BF, Parañaque City">SM BF, Parañaque City</option>
+                </optgroup>
+
+                <optgroup label="Makati &amp; Taguig">
+                  <option value="RCBC Plaza Yuechengco Tower, Makati City">RCBC Plaza Yuechengco Tower, Makati City</option>
+                  <option value="Ayala Malls Circuit, Makati City">Ayala Malls Circuit, Makati City</option>
+                  <option value="Glorietta 4, Makati City">Glorietta 4, Makati City</option>
+                  <option value="SMDC Jazz Mall, Makati City">SMDC Jazz Mall, Makati City</option>
+                  <option value="The Shops at Grand Central Park, North Bonifacio, BGC, Taguig">The Shops at Grand Central Park, North Bonifacio, BGC, Taguig</option>
+                </optgroup>
+
+                <optgroup label="Quezon City &amp; Santa Mesa">
+                  <option value="SM North Edsa Annex, Quezon City">SM North Edsa Annex, Quezon City</option>
+                  <option value="South Triangle, Diliman, Quezon City">South Triangle, Diliman, Quezon City</option>
+                  <option value="Gateway Mall, Quezon City">Gateway Mall, Quezon City</option>
+                  <option value="Ever Gotesco Mall Commonwealth Center, Quezon City">Ever Gotesco Mall Commonwealth Center, Quezon City</option>
+                  <option value="SM Sta. Mesa, Quezon City">SM Sta. Mesa, Quezon City</option>
+                </optgroup>
+
+                <optgroup label="Pasig, Marikina, Manila &amp; Muntinlupa">
+                  <option value="Estancia East Wing, Pasig City">Estancia East Wing, Pasig City</option>
+                  <option value="SM Marikina, Marikina City">SM Marikina, Marikina City</option>
+                  <option value="Dominga St., Malate, Manila">Dominga St., Malate, Manila</option>
+                  <option value="Festival Mall, Alabang, Muntinlupa City">Festival Mall, Alabang, Muntinlupa City</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pickup-time">Time of Pickup *</label>
+              <input type="time" id="pickup-time" name="pickupTime" required />
+              <span class="helper-text">Select your preferred pickup time today.</span>
+            </div>
+          </div>
+
+          <label class="checkbox-group">
+            <input type="checkbox" id="stay-updated" name="stayUpdated" checked />
+            <span>Keep me updated via email/SMS about my order status and future promos.</span>
+          </label>
+        </div>
+
+        <!-- 2. Order Selection (From Promo Deals, Whole Menu & Flavors) -->
+        <div class="form-section">
+          <h2>Build Your Order</h2>
+          <p class="helper-text" style="margin-bottom: 12px;">
+            Choose your Promo Deal or Menu Item below, and pick a chicken flavor if applicable. (Prices can be updated later via each option's <code>data-price</code> attribute.)
+          </p>
+
+          <div class="order-rows-container" id="order-rows">
+            <!-- Initial order row inserted by JS -->
+          </div>
+
+          <button type="button" class="btn-add-item" id="add-item-btn">+ Add Another Item</button>
+        </div>
+
+        <!-- 3. Mode of Payment -->
+        <div class="form-section">
+          <h2>Mode of Payment</h2>
+          <div class="payment-options">
+            <label class="payment-card">
+              <input type="radio" name="paymentMode" value="Cash on Delivery" checked required />
+              <div>
+                <div class="pay-title">Cash on Delivery / Pay at Counter</div>
+                <div class="pay-sub">Pay in cash upon claiming your pickup order</div>
+              </div>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentMode" value="Online Payment" required />
+              <div>
+                <div class="pay-title">Online Payment</div>
+                <div class="pay-sub">GCash / Maya / Bank Transfer / Card</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. Order Notes -->
+        <div class="form-section">
+          <h2>Special Instructions (Optional)</h2>
+          <div class="form-group">
+            <textarea id="order-notes" name="orderNotes" rows="2" placeholder="e.g., Extra utensils, sauce on the side, or multi-flavor breakdown for trays/bundles..."></textarea>
+          </div>
+        </div>
+
+        <!-- Summary & Submit -->
+        <div class="order-summary">
+          <div class="total-label">Estimated Total:</div>
+          <div class="total-amount" id="grand-total">₱0.00 (Price TBD)</div>
+        </div>
+
+        <button type="submit" class="btn-submit">PLACE PICKUP ORDER</button>
+
+        <div class="confirmation-box" id="confirmation-box"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Reusable Menu Options -->
+  <template id="order-row-template">
+    <div class="order-row">
+      <div>
+        <label>Item / Promo Deal</label>
+        <select class="item-select" name="items[]" required>
+          <option value="" data-price="0">-- Select Deal or Menu Item --</option>
+
+          <optgroup label="Promo Deals">
+            <option value="Go Solo Deal" data-price="369">Go Solo Deal [₱ 369]</option>
+            <option value="Make It Double Deal" data-price="724">Make It Double Deal [₱ 724]</option>
+            <option value="Triple Sampler Deal" data-price="1089">Triple Sampler Deal [₱ 1,089]</option>
+            <option value="Grand Slam For Two" data-price="844">Grand Slam For Two [₱ 844]</option>
+            <option value="Grand Slam For Four" data-price="1444">Grand Slam For Four [₱ 1,444]</option>
+          </optgroup>
+
+          <optgroup label="Golden Poppers">
+            <option value="Golden Poppers (Go Solo)" data-price="205">Golden Poppers (Go Solo) [₱ 205]</option>
+            <option value="Golden Poppers (Make it Double)" data-price="395">Golden Poppers (Make it Double) [₱ 395]</option>
+            <option value="Golden Poppers (Triple Sampler)" data-price="585">Golden Poppers (Triple Sampler) [₱ 585]</option>
+            <option value="Golden Poppers with Rice" data-price="215">Golden Poppers with Rice [₱ 215]</option>
+          </optgroup>
+
+          <optgroup label="Champion Buffalo Wings">
+            <option value="Champion Buffalo Wings (Go Solo)" data-price="269">Champion Buffalo Wings (Go Solo) [₱ 269]</option>
+            <option value="Champion Buffalo Wings (Make it Double)" data-price="534">Champion Buffalo Wings (Make it Double) [₱ 534]</option>
+            <option value="Champion Buffalo Wings (Triple Sampler)" data-price="799">Champion Buffalo Wings (Triple Sampler) [₱ 799]</option>
+            <option value="Champion Buffalo Wings (Flavor Tray)" data-price="1899">Champion Buffalo Wings (Flavor Tray) [₱ 1,899]</option>
+          </optgroup>
+
+          <optgroup label="Original Chicken Fingers">
+            <option value="Original Chicken Fingers (Go Solo)" data-price="259">Original Chicken Fingers (Go Solo) [₱ 259]</option>
+            <option value="Original Chicken Fingers (Make it Double)" data-price="514">Original Chicken Fingers (Make it Double) [₱ 514]</option>
+            <option value="Original Chicken Fingers (Triple Sampler)" data-price="769">Original Chicken Fingers (Triple Sampler) [₱ 769]</option>
+            <option value="Original Chicken Fingers (Flavor Tray)" data-price="1799">Original Chicken Fingers (Flavor Tray) [₱ 1,799]</option>
+          </optgroup>
+
+          <optgroup label="Boneless Chicken">
+            <option value="Boneless Chicken (Go Solo)" data-price="279">Boneless Chicken (Go Solo) [₱ 279]</option>
+            <option value="Boneless Chicken (Make it Double)" data-price="554">Boneless Chicken (Make it Double) [₱ 554]</option>
+            <option value="Boneless Chicken (Triple Sampler)" data-price="829">Boneless Chicken (Triple Sampler) [₱ 829]</option>
+            <option value="Boneless Chicken (Flavor Tray)" data-price="1949">Boneless Chicken (Flavor Tray) [₱ 1949]</option>
+          </optgroup>
+
+          <optgroup label="Rice Meals">
+            <option value="Homerun Meal A" data-price="304">Homerun Meal A [₱ 304]</option>
+            <option value="Homerun Meal B" data-price="284">Homerun Meal B [₱ 284]</option>
+            <option value="Homerun Meal C" data-price="314">Homerun Meal C [₱ 314]</option>
+            <option value="Southern Fried Chicken Plate" data-price="219">Southern Fried Chicken Plate [₱ 219]</option>
+            <option value="1-pc Homestyle Salisbury Steak" data-price="199">1-pc Homestyle Salisbury Steak [₱ 199]</option>
+            <option value="2-pc Homestyle Salisbury Steak" data-price="329">2-pc Homestyle Salisbury Steak [₱ 329]</option>
+          </optgroup>
+
+          <optgroup label="Sandwiches & Burger">
+            <option value="Classic Southern Fried Chicken Sandwich" data-price="199">Classic Southern Fried Chicken Sandwich [₱ 199]</option>
+            <option value="Classic Southern Fried Chicken Sandwich with Thick Cut Fries" data-price="249">Classic Southern Fried Chicken Sandwich with Thick Cut Fries [₱ 249]</option>
+            <option value="Liberty Southern Fried Chicken Sandwich" data-price="239">Liberty Southern Fried Chicken Sandwich — [₱ 239]</option>
+            <option value="Liberty Southern Fried Chicken Sandwich with Thick Cut Fries" data-price="299">Liberty Southern Fried Chicken Sandwich with Thick Cut Fries [₱ 299]</option>
+            <option value="Classic Cheeseburger" data-price="269">Classic Cheeseburger [₱ 269]</option>
+            <option value="Classic Cheeseburger with Thick Cut Fries" data-price="329">Classic Cheeseburger with Thick Cut Fries [₱ 329]</option>
+            <option value="NY-style Cheeseburger" data-price="299">NY-style Cheeseburger [₱ 299]</option>
+            <option value="NY-style Cheeseburger with Thick Cut Fries" data-price="359">NY-style Cheeseburger with Thick Cut Fries [₱ 359]</option>
+          </optgroup>
+
+          <optgroup label="South of the Border">
+            <option value="Chicken Burrito" data-price="329">Chicken Burrito [₱ 329]</option>
+            <option value="Chicken Quesadilla" data-price="349">Chicken Quesadilla [₱ 349]</option>
+          </optgroup>
+
+          <optgroup label="Appetizers to Share">
+            <option value="Chili N' Cheese Nachos" data-price="269">Chili N' Cheese Nachos [₱ 269]</option>
+            <option value="Basket of Waffle Cut Fries" data-price="249">Basket of Waffle Cut Fries [₱ 249]</option>
+            <option value="Bacon N' Cheese Waffle Cut Fries" data-price="329">Bacon N' Cheese Waffle Cut Fries [₱ 329]</option>
+            <option value="Basket of Thick Cut Fries" data-price="169">Basket of Thick Cut Fries [₱ 169]</option>
+            <option value="Cheesy Thick Cut Fries" data-price="214">Cheesy Thick Cut Fries [₱ 214]</option>
+            <option value="Chili N' Cheese Thick Cut Fries" data-price="269">Chili N' Cheese Thick Cut Fries [₱ 269]</option>
+          </optgroup>
+
+          <optgroup label="Pasta for Sharing">
+            <option value="Creamy Mushroom N' Bacon Pasta" data-price="269">Creamy Mushroom N' Bacon Pasta [₱ 269]</option>
+            <option value="Beef Stroganoff Pasta" data-price="279">Beef Stroganoff Pasta [₱ 279]</option>
+            <option value="Texas Mac N' Cheese" data-price="279">Texas Mac N' Cheese [₱ 279]</option>
+          </optgroup>
+
+          <optgroup label="Extras & Sides">
+            <option value="Dirty Rice" data-price="64">Dirty Rice [₱ 64]</option>
+            <option value="Dirty Rice Platter" data-price="169">Dirty Rice Platter [₱ 169]</option>
+            <option value="Steamed White Rice" data-price="49">Steamed White Rice [₱ 49]</option>
+            <option value="Steamed White Rice Platter" data-price="139">Steamed White Rice Platter [₱ 139]</option>
+            <option value="Salsa" data-price="44">Salsa [₱ 44]</option>
+            <option value="Jane Sauce" data-price="44">Jane Sauce [₱ 44]</option>
+            <option value="Country Gravy" data-price="44">Country Gravy [₱ 44]</option>
+            <option value="Cheese Sauce" data-price="49">Cheese Sauce [₱ 49]</option>
+            <option value="Texas Chili" data-price="49">Texas Chili [₱ 49]</option>
+            <option value="Blue Cheese Dip" data-price="49">Blue Cheese Dip [₱ 49]</option>
+            <option value="Garlic Ranch Dip" data-price="49">Garlic Ranch Dip [₱ 49]</option>
+            <option value="Coleslaw" data-price="59">Coleslaw [₱ 59]</option>
+          </optgroup>
+
+          <optgroup label="Beverages">
+            <option value="Bottled Water" data-price="54">Bottled Water [₱ 54]</option>
+            <option value="Soda in Can" data-price="94">Soda in Can [₱ 94]</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div>
+        <label>Chicken Flavor</label>
+        <select class="flavor-select" name="flavors[]">
+          <optgroup label="Extreme Spice (5 Flames)">
+            <option value="Armageddon">Armageddon</option>
+            <option value="Nuclear">Nuclear</option>
+          </optgroup>
+          <optgroup label="Very Hot (4 Flames)">
+            <option value="Firehouse Classic">Firehouse Classic</option>
+            <option value="New York's Finest">New York's Finest</option>
+            <option value="The Rookie">The Rookie</option>
+          </optgroup>
+          <optgroup label="Hot (3 Flames)">
+            <option value="Sriracha Garlic">Sriracha Garlic</option>
+            <option value="Jalapeno Cheddar">Jalapeno Cheddar</option>
+          </optgroup>
+          <optgroup label="Mildly Hot (2 Flames)">
+            <option value="K-pop">K-pop</option>
+            <option value="Louisiana Cajun Spice">Louisiana Cajun Spice</option>
+          </optgroup>
+          <optgroup label="Mild (1 Flame)">
+            <option value="Basil N' Garlic">Basil N' Garlic</option>
+            <option value="Chipotle Lime">Chipotle Lime</option>
+            <option value="Sweet Smoked Chipotle">Sweet Smoked Chipotle</option>
+            <option value="Truffle Parmesan">Truffle Parmesan</option>
+            <option value="Honey BBQ">Honey BBQ</option>
+            <option value="Garlic Parmesan">Garlic Parmesan</option>
+            <option value="Roasted Sesame">Roasted Sesame</option>
+            <option value="Yangnyeom">Yangnyeom</option>
+            <option value="Creamy Salted Egg">Creamy Salted Egg</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div>
+        <label>Qty</label>
+        <input type="number" class="qty-input" name="quantities[]" min="1" value="1" required />
+      </div>
+
+      <div>
+        <label>Subtotal</label>
+        <div class="price-display">₱ —</div>
+      </div>
+
+      <button type="button" class="btn-remove" title="Remove item">&times;</button>
+    </div>
+  </template>
+
+  <script>
+    const orderRowsContainer = document.getElementById("order-rows");
+    const addItemBtn = document.getElementById("add-item-btn");
+    const rowTemplate = document.getElementById("order-row-template");
+    const grandTotalEl = document.getElementById("grand-total");
+    const pickupForm = document.getElementById("pickup-form");
+    const confirmationBox = document.getElementById("confirmation-box");
+
+    function updateTotals() {
+      let total = 0;
+      let hasAnyPrice = false;
+      const rows = orderRowsContainer.querySelectorAll(".order-row");
+
+      rows.forEach((row) => {
+        const select = row.querySelector(".item-select");
+        const qtyInput = row.querySelector(".qty-input");
+        const priceDisplay = row.querySelector(".price-display");
+
+        const selectedOption = select.options[select.selectedIndex];
+        const unitPrice = parseFloat(selectedOption.getAttribute("data-price")) || 0;
+        const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+
+        if (unitPrice > 0) {
+          hasAnyPrice = true;
+          const subtotal = unitPrice * qty;
+          total += subtotal;
+          priceDisplay.textContent = "₱" + subtotal.toFixed(2);
+        } else {
+          priceDisplay.textContent = "None";
+        }
+      });
+
+      if (hasAnyPrice) {
+        grandTotalEl.textContent = "₱" + total.toFixed(2);
+      } else {
+        grandTotalEl.textContent = "₱0.00";
+      }
+    }
+
+    function addOrderRow() {
+      const clone = rowTemplate.content.cloneNode(true);
+      const rowEl = clone.querySelector(".order-row");
+
+      const select = rowEl.querySelector(".item-select");
+      const qtyInput = rowEl.querySelector(".qty-input");
+      const removeBtn = rowEl.querySelector(".btn-remove");
+
+      select.addEventListener("change", updateTotals);
+      qtyInput.addEventListener("input", updateTotals);
+      removeBtn.addEventListener("click", () => {
+        if (orderRowsContainer.querySelectorAll(".order-row").length > 1) {
+          rowEl.remove();
+          updateTotals();
+        } else {
+          alert("Your order must contain at least one item.");
+        }
+      });
+
+      orderRowsContainer.appendChild(rowEl);
+      updateTotals();
+    }
+
+    function formatTime12Hour(time24) {
+      if (!time24) return "";
+      const [hourStr, minuteStr] = time24.split(":");
+      let hour = parseInt(hourStr, 10);
+      const ampm = hour >= 12 ? "PM" : "AM";
+      hour = hour % 12 || 12;
+      return `${hour}:${minuteStr} ${ampm}`;
+    }
+
+    // Add initial row on page load
+    addOrderRow();
+
+    addItemBtn.addEventListener("click", addOrderRow);
+
+    pickupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("customer-name").value.trim();
+      const email = document.getElementById("customer-email").value.trim();
+      const phone = document.getElementById("customer-phone").value.trim();
+      const branch = document.getElementById("pickup-branch").value;
+      const pickupTime = formatTime12Hour(document.getElementById("pickup-time").value);
+      const payment = document.querySelector('input[name="paymentMode"]:checked').value;
+
+      const itemsSummary = [];
+      orderRowsContainer.querySelectorAll(".order-row").forEach((row) => {
+        const item = row.querySelector(".item-select").value;
+        const flavor = row.querySelector(".flavor-select").value;
+        const qty = row.querySelector(".qty-input").value;
+        if (item) {
+          itemsSummary.push(`${qty}x ${item}${flavor !== "N/A" ? ` (${flavor})` : ""}`);
+        }
+      });
+
+      confirmationBox.style.display = "block";
+      confirmationBox.innerHTML = `
+        <strong>Thank you, ${name}! Your pickup order has been recorded. See you soon!</strong><br><br>
+        <strong>Items:</strong> ${itemsSummary.join(", ")}<br>
+        <strong>Pickup Branch:</strong> ${branch}<br>
+        <strong>Time of Pickup:</strong> ${pickupTime}<br>
+        <strong>Payment Mode:</strong> ${payment}<br>
+        <strong>Updates sent to:</strong> ${email} / ${phone}
+      `;
+
+      confirmationBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>
+
+<!-- By Xeon U. Coronado -->

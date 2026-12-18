@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promo Deals</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    /* Top Banner with Food Background & Centered Logo */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background-image: url("Background.png");
+      background-size: cover;
+      background-position: center 22%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-banner img.brand-name {
+      max-height: 350px;
+      width: auto;
+      z-index: 2;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Red Navigation Bar */
+    .navbar {
+      background-color: #e62e2d;
+      width: 100%;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px 0 18px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-logo {
+      height: 35px;
+      width: auto;
+      display: block;
+      /* Helps blend the black background if using buffaloLogo.jpg directly */
+      mix-blend-mode: lighten;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s ease;
+    }
+
+    .navbar a:hover {
+      opacity: 0.85;
+    }
+
+    /* Dropdown styling for Menu and Order */
+    .dropdown {
+		position: relative;
+		display: inline-block;
+		padding: 12px 0; /* Expands the hover area vertically inside the navbar */
+	}
+
+	.dropdown-content {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		background-color: #ffffff;
+		min-width: 170px;
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+		border-radius: 4px;
+		z-index: 10;
+		padding: 6px 0;
+
+		/* Smooth hide/show with a slight delay so it doesn't vanish instantly */
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(4px);
+		transition: opacity 0.2s ease 0.15s, visibility 0.2s ease 0.15s, transform 0.2s ease 0.15s;
+	}
+
+	/* Invisible bridge covering any gap between the navbar and the dropdown */
+	.dropdown-content::before {
+		content: "";
+		position: absolute;
+		top: -12px;
+		left: 0;
+		width: 100%;
+		height: 12px;
+	}
+
+	.dropdown:hover .dropdown-content {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+		transition-delay: 0s; /* Opens immediately on hover */
+	}
+
+	.dropdown-content a {
+		color: #1d3f8a;
+		padding: 10px 16px;
+		display: block;
+		font-size: 15px;
+	}
+
+	.dropdown-content a:hover {
+		background-color: #f0f0f0;
+		opacity: 1;
+	}
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Main Blue Content Box */
+    .main-container {
+	  padding: 24px 5%;
+	  display: flex;
+      justify-content: center;
+    }
+
+    .gallery-box {
+      background-color: #0b41ad;
+      width: 100%;
+      max-width: 94%;
+      border-radius: 8px;
+      padding: 48px 40px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 5-Card Stepped Gallery Row */
+    .deals-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .deal-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .deal-card:hover {
+      transform: translateY(-6px) scale(1.04);
+    }
+
+    .deal-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      border-radius: 3px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      border: 2px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .deal-card:hover img,
+    .deal-card.active img {
+      border-color: #ffd54f;
+    }
+
+    .deal-card span {
+      margin-top: 8px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+	  paint-order: stroke fill;
+	  -webkit-text-stroke: 3px red;
+    }
+
+    /* Tiered Sizes Matching Your Mockup */
+    .deal-card.small {
+      width: 12%;
+    }
+    .deal-card.small span {
+      font-size: 20px;
+    }
+
+    .deal-card.medium {
+      width: 15%;
+    }
+    .deal-card.medium span {
+      font-size: 23px;
+    }
+
+    .deal-card.large {
+      width: 25%;
+    }
+    .deal-card.large span {
+      font-size: 27px;
+    }
+
+    /* White Rounded Description Box */
+    .description-box {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 640px;
+      min-height: 185px;
+      border-radius: 22px;
+      padding: 22px 28px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      color: #111111;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .description-box h4 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .description-box #deal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #e62e2d;
+    }
+
+    .description-box #deal-text {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #222222;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 15px;
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .deal-card.small,
+      .deal-card.medium,
+      .deal-card.large {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <header class="hero-banner">
+    <img src="BuffaloWings.png" alt="Buffalo's Wings N' Things" class="brand-name" />
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html">
+        <img src="buffaloLogo.png" alt="Buffalo Logo" class="nav-logo" />
+      </a>
+      <a href="index.html">Home</a>
+    </div>
+
+    <div class="dropdown">
+      <a href="#Menu">Menu &#9662;</a>
+      <div class="dropdown-content">
+        <a href="flavorsPage.html">Flavors of Chicken</a>
+        <a href="wholeMenu.html">Whole Menu</a>
+        <a href="dealsPage.html">Promo Deals</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="#order">Order &#9662;</a>
+      <div class="dropdown-content">
+        <a href="deliveryPage.html">Delivery</a>
+		<a href="pickupPage.html">Pickup</a>
+      </div>
+    </div>
+
+    <a href="locationsPage.html">Locations</a>
+    <a href="contactPage.html">Contact</a>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+    <section class="gallery-box">
+
+      <div class="deals-row">
+        <!-- 1. Far Left (Small) -->
+        <div
+          class="deal-card small"
+          data-title="Go Solo Deal"
+          data-desc="4pcs seasoned, breaded, deep-fried chicken wings tossed in your choice of one (1) flavor, and served with your choice of white steamed rice or dirty rice."
+        >
+          <img src="images/goSoloDeal.jpg" alt="Go Solo Deal" />
+          <span>Go Solo Deal</span>
+        </div>
+
+        <!-- 2. Mid Left (Medium) -->
+        <div
+          class="deal-card medium"
+          data-title="Triple Sampler Deal"
+          data-desc="12pcs seasoned, breaded, deep-fried chicken wings tossed in your choice of three (3) flavors, served with three (3) servings of your choice of white steamed rice or dirty rice."
+        >
+          <img src="images/tripleSamplerDeal.jpg" alt="Triple Sampler Deal" />
+          <span>Triple Sampler Deal</span>
+        </div>
+
+        <!-- 3. Center Spotlight (Large) -->
+        <div
+          class="deal-card large active"
+          data-title="Grand Slam For Four"
+          data-desc="Enjoy your choice of 8 pcs champion buffalo wings or boneless chicken, 10 pcs original chicken fingers, 4 dirty rice or steamed rice, and chili n' cheese nachos."
+        >
+          <img src="images/grandSlamFour.jpg" alt="Grand Slam For Four" />
+          <span>Grand Slam For Four</span>
+        </div>
+
+        <!-- 4. Mid Right (Medium) -->
+        <div
+          class="deal-card medium"
+          data-title="Grand Slam For Two"
+          data-desc="Packed with bold flavors and crowd favorites, it's the perfect treat for two! This hearty bundle includes your choice of 4 pcs champion buffalo wings or 4 pcs boneless chicken, 5 pcs original chicken fingers, 2 servings of dirty rice or steamed rice, and chili n' cheese nachos."
+        >
+          <img src="images/grandSlamTwo.jpg" alt="Grand Slam For Two" />
+          <span>Grand Slam For Two</span>
+        </div>
+
+        <!-- 5. Far Right (Small) -->
+        <div
+          class="deal-card small"
+          data-title="Make It Double Deal"
+          data-desc="8pcs seasoned, breaded, deep-fried chicken wings tossed in your choice of two (2) flavors, served with two (2) servings of your choice of white steamed rice or dirty rice."
+        >
+          <img src="images/makeItDoubleDeal.jpg" alt="Make It Double Deal" />
+          <span>Make It Double Deal</span>
+        </div>
+      </div>
+
+      <!-- White Description Box -->
+      <div class="description-box">
+        <h4>Description:</h4>
+        <div id="deal-title">Grand Slam For Four</div>
+        <p id="deal-text">
+          Hover over any deal above to view what is included in the bundle.
+        </p>
+      </div>
+
+    </section>
+  </main>
+<script>
+    const dealCards = document.querySelectorAll(".deal-card");
+    const dealTitle = document.getElementById("deal-title");
+    const dealText = document.getElementById("deal-text");
+
+    dealCards.forEach((card) => {
+      card.addEventListener("mouseenter", () => {
+        // Highlight active card
+        dealCards.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+
+        // Update description box content
+        dealTitle.textContent = card.getAttribute("data-title");
+        dealText.textContent = card.getAttribute("data-desc");
+      });
+    });
+  </script>
+</body>
+</html>
+
+<!-- By Xeon U. Coronado -->

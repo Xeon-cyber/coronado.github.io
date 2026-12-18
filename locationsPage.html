@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locations</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    /* Top Banner with Food Background & Centered Logo */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background-image: url("Background.png");
+      background-size: cover;
+      background-position: center 22%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-banner img.brand-name {
+      max-height: 350px;
+      width: auto;
+      z-index: 2;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Red Navigation Bar */
+    .navbar {
+      background-color: #e62e2d;
+      width: 100%;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px 0 18px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-logo {
+      height: 35px;
+      width: auto;
+      display: block;
+      /* Helps blend the black background if using buffaloLogo.jpg directly */
+      mix-blend-mode: lighten;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s ease;
+    }
+
+    .navbar a:hover {
+      opacity: 0.85;
+    }
+
+    /* Dropdown styling for Menu and Order */
+    .dropdown {
+		position: relative;
+		display: inline-block;
+		padding: 12px 0; /* Expands the hover area vertically inside the navbar */
+	}
+
+	.dropdown-content {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		background-color: #ffffff;
+		min-width: 170px;
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+		border-radius: 4px;
+		z-index: 10;
+		padding: 6px 0;
+
+		/* Smooth hide/show with a slight delay so it doesn't vanish instantly */
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(4px);
+		transition: opacity 0.2s ease 0.15s, visibility 0.2s ease 0.15s, transform 0.2s ease 0.15s;
+	}
+
+	/* Invisible bridge covering any gap between the navbar and the dropdown */
+	.dropdown-content::before {
+		content: "";
+		position: absolute;
+		top: -12px;
+		left: 0;
+		width: 100%;
+		height: 12px;
+	}
+
+	.dropdown:hover .dropdown-content {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+		transition-delay: 0s; /* Opens immediately on hover */
+	}
+
+	.dropdown-content a {
+		color: #1d3f8a;
+		padding: 10px 16px;
+		display: block;
+		font-size: 15px;
+	}
+
+	.dropdown-content a:hover {
+		background-color: #f0f0f0;
+		opacity: 1;
+	}
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Main Blue Content Box */
+    .main-container {
+      background-color: #0b41ad; /* Sets the deep royal blue background color */
+      width: 100%; /* Makes the container stretch across available space */
+      max-width: 94%; /* Stops the blue box from getting wider than 1000px on large screens */
+      margin: 16px auto; /* Centers the blue box horizontally on the page */
+      border-radius: 14px; /* Rounds the four corners of the blue box */
+      padding: 20px 4%; /* Adds inner spacing (top, left/right, bottom) inside the blue box */
+      color: #ffffff; /* Makes all text inside the container white by default */
+    }
+
+    /* Centers the search form at the top of the container */
+    .search-wrapper {
+      text-align: center; /* Centers inline elements inside this div */
+      margin-bottom: 24px; /* Adds space below the search bar before the heading */
+    }
+
+    /* Styles the white pill-shaped search box */
+    .search-box {
+      display: inline-block; /* Lets the form sit in the center while wrapping its contents */
+      width: 100%; /* Stretches up to the max-width below */
+      max-width: 440px; /* Limits the search bar width to 440px */
+      background-color: #ffffff; /* Gives the search bar a white background */
+      border-radius: 999px; /* Rounds the left and right ends into a full pill shape */
+      padding: 6px 10px 6px 18px; /* Adds inner padding so text doesn't touch the rounded edges */
+    }
+
+    /* Styles the text typing area inside the search bar */
+    .search-box input {
+      width: 75%; /* Makes the text input take up 75% of the white pill */
+      border: none; /* Removes the default boxy border around the input */
+      outline: none; /* Removes the blue/black highlight outline when clicking inside to type */
+      font-size: 14px; /* Sets the size of the typed text */
+      color: #333333; /* Makes typed text dark gray for readability */
+      background: transparent; /* Blends input background into the white search box */
+    }
+
+    /* Styles the Search button inside the right side of the search bar */
+    .search-box button {
+      width: 22%; /* Makes the button take up the remaining space on the right */
+      background-color: #003893; /* Matches the button color to the main royal blue theme */
+      color: #ffffff; /* Makes the "Search" button text white */
+      border: none; /* Removes default button border */
+      border-radius: 999px; /* Gives the button rounded pill edges */
+      padding: 6px 10px; /* Adds inner spacing to make the button taller and clickable */
+      font-size: 13px; /* Sets button text size */
+      font-weight: 600; /* Makes button text semi-bold */
+      cursor: pointer; /* Changes mouse arrow to a hand icon on hover */
+    }
+
+    /* Changes button color slightly when hovering the mouse over it */
+    .search-box button:hover {
+      background-color: #002766; /* Darkens the button blue on hover */
+    }
+
+    /* Styles the "Pasay & Parañaque" section heading */
+    .section-title {
+      font-size: 24px; /* Makes the heading text large */
+      font-weight: 800; /* Makes the heading extra bold */
+      margin-bottom: 20px; /* Adds space between the heading and the table below it */
+	  paint-order: stroke fill;
+	  -webkit-text-stroke: 3px red;
+    }
+
+    /* Styles the 4-column HTML table holding the map cards */
+    .locations-table {
+      width: 100%; /* Makes the table span the full inner width of the blue container */
+      border-collapse: separate; /* Allows spacing between table cells (columns) */
+      border-spacing: 20px 0; /* Adds 20px horizontal space between each of the 4 columns */
+      table-layout: fixed; /* Forces all 4 columns (<td>) to have the exact same equal width */
+      margin-bottom: 28px; /* Adds space below the table */
+    }
+
+    /* Styles each individual column cell (<td>) in the table */
+    .locations-table td {
+      vertical-align: top; /* Aligns the iframe and text to the top of each cell */
+      text-align: center; /* Centers the map and branch name inside each column */
+    }
+
+    /* Styles the Google Maps iframe inside each table column */
+    .locations-table iframe {
+      width: 100%; /* Makes the map fill 100% of its table column width */
+      height: 180px; /* Sets a fixed height so all 4 maps form a neat square/rectangle row */
+      border: 2px solid #ffffff; /* Adds a clean white border around each mini map */
+      border-radius: 6px; /* Slightly rounds the corners of each map */
+      margin-bottom: 10px; /* Adds space between the bottom of the map and the branch title */
+    }
+
+    /* Styles the branch name label underneath each mini map */
+    .locations-table p {
+      font-size: 14px; /* Sets readable text size for branch names */
+      font-weight: 700; /* Makes the branch names bold */
+      line-height: 1.35; /* Adds breathing room between lines if the branch name wraps */
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 15px;
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .main-container {
+        padding: 16px 4%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <header class="hero-banner">
+    <img src="BuffaloWings.png" alt="Buffalo's Wings N' Things" class="brand-name" />
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html">
+        <img src="buffaloLogo.png" alt="Buffalo Logo" class="nav-logo" />
+      </a>
+      <a href="index.html">Home</a>
+    </div>
+
+    <div class="dropdown">
+      <a href="#Menu">Menu &#9662;</a>
+      <div class="dropdown-content">
+        <a href="flavorsPage.html">Flavors of Chicken</a>
+        <a href="wholeMenu.html">Whole Menu</a>
+        <a href="dealsPage.html">Promo Deals</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="#order">Order &#9662;</a>
+      <div class="dropdown-content">
+        <a href="deliveryPage.html">Delivery</a>
+		<a href="pickupPage.html">Pickup</a>
+      </div>
+    </div>
+
+    <a href="locationsPage.html">Locations</a>
+    <a href="contactPage.html">Contact</a>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+    <div class="search-wrapper">
+      <form class="search-box" id="searchForm">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search branch or location..." 
+        />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    <!-- Area Section -->
+    <h2 class="section-title">Pasay &amp; Parañaque</h2>
+
+    <!-- iFrame Map Rows -->
+    <table class="locations-table">
+      <tr>
+        <td class="branch-cell">
+          <iframe 
+            src="https://maps.google.com/maps?q=Buffalo's%20Wings%20N'%20Things%20Mall%20of%20Asia%20MAAX%20Building%20Pasay%20City&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>Mall of Asia, MAAX<br>Building, Pasay City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+            src="https://maps.google.com/maps?q=Buffalo's%20Wings%20N'%20Things%20Newport%20Mall%20Pasay%20City&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>Newport Mall, Pasay City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2433.282862882842!2d120.98848822459148!3d14.507885478529156!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397cf006fc37e13%3A0x75abab20856ee5f2!2sBuffalo's%20Wings%20N'%20Things!5e0!3m2!1sen!2sus!4v1797471835430!5m2!1sen!2sus"            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>PITX, Parañaque City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+            src="https://maps.google.com/maps?q=Buffalo's%20Wings%20N'%20Things%20SM%20BF%20Parañaque%20City&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>SM BF, Parañaque City</p>
+        </td>
+      </tr>
+    </table>
+	
+	<!-- Area Section -->
+	<h2 class="section-title">Makati &amp; Taguig</h2>
+
+    <!-- iFrame Map Rows -->
+    <table class="locations-table">
+      <tr>
+        <td class="branch-cell">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.6736233084753!2d121.01364337566211!3d14.560647285920734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c9180820cae3%3A0xcdc7dd484d83e98!2sBuffalo's%20Wings%20N'%20Things%20-%20RCBC%20Plaza!5e0!3m2!1sen!2sph!4v1797298617361!5m2!1sen!2sph"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>RCBC Plaza	Yuechengco<br>Tower, Maka City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.4599227395424!2d121.0171398756625!3d14.57284908591008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c995c7f60469%3A0x957bea51940b7b0f!2zQnVmZmFsb-KAmXMgV2luZ3MgTuKAmSBUaGluZ3M!5e0!3m2!1sen!2sph!4v1797298872910!5m2!1sen!2sph"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>Ayala Malls Circuit, Makati City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15447.29857761798!2d121.00727188715821!3d14.55201830000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c9bca4bc41db%3A0x10d7f6e30379f7ec!2zQnVmZmFsb-KAmXMgd2luZ3MgYW5kIHRoaW5n4oCZcw!5e0!3m2!1sen!2sph!4v1797299029431!5m2!1sen!2sph"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>Glorietta 4, Makati City</p>
+        </td>
+		
+		<td class="branch-cell">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.618697951623!2d121.0171608834927!3d14.56378434960914!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c9001a518f8b%3A0x9fed7bd519a6d66d!2zQnVmZmFsb-KAmXMgV2luZ3MgTuKAmSBUaGluZ3M!5e0!3m2!1sen!2sph!4v1797299304497!5m2!1sen!2sph"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>SMDC Jazz Mall, Makati City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15446.811815409568!2d121.03267598715819!3d14.558971799999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c9882d6de239%3A0xaf77796d39868c79!2sBuffalo's%20Wings%20N'%20Things%20-%20The%20Shops%20at%20Grand%20Central%20Park!5e0!3m2!1sen!2sph!4v1797299179158!5m2!1sen!2sph"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>The Shops at Grand Central Park,<br>North Bonifacio, BGC, Taguig</p>
+        </td>
+      </tr>
+    </table>
+	
+	<!-- Area Section -->
+	<h2 class="section-title">Quezon City &amp; Santa Mesa</h2>
+
+    <!-- iframe Map Row -->
+    <table class="locations-table">
+      <tr>
+        <td class="branch-cell">
+          <iframe
+			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.9866742922686!2d121.02445287566293!3d14.656697685836113!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b6e4a16283b1%3A0xf7187e092287693d!2sBuffalo%E2%80%99s%20Wings%20N'%20Things%20-%20SM%20North%20Edsa%20Annex!5e0!3m2!1sen!2sph!4v1797299788277!5m2!1sen!2sph"
+			loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>SM North Edsa Annex<br>Quezon City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1205.0640414559516!2d121.03284459965413!3d14.639197642499841!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7d20c825b1d%3A0x9f77b78fad26e2a4!2sBuffalo's%20Wings%20N'%20Things!5e0!3m2!1sen!2sph!4v1797302196765!5m2!1sen!2sph"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>South Triangle, Diliman,<br>Quezon City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.605009349982!2d121.05064567566282!3d14.621562985867302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7c2c3fd551b%3A0x766e90f5e4e7347a!2sBuffalo's%20Wings%20''N%20Things%20-%20Gateway%20Mall!5e0!3m2!1sen!2sph!4v1797302347561!5m2!1sen!2sph" 
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>Gateway Mall, Quezon City</p>
+        </td>
+		
+		<td class="branch-cell">
+          <iframe 
+			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.614163472673!2d121.08401737566356!3d14.677824585817765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b9f846958f0b%3A0x6b8e1b99d7c1de2a!2sBuffalo's%20Wings%20N'%20Things%20-%20Ever%20Gotesco%20Mall%20Commonwealth%20Center!5e0!3m2!1sen!2sph!4v1797302549233!5m2!1sen!2sph"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>Ever Gotesco Mall Commonwealth Center, Quezon City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.9032723927794!2d121.01598377566218!3d14.604585685882556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c936b54e0d7f%3A0xae76f3594b53a08d!2sBuffalo%20Wings%20N'%20Things%20SM%20Sta%20Mesa!5e0!3m2!1sen!2sph!4v1797302671925!5m2!1sen!2sph"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>SM Sta. Mesa<br>Quezon City</p>
+        </td>
+      </tr>
+    </table>
+	
+	<!-- Area Section -->
+	<h2 class="section-title">Pasig, Marikina, Manila &amp; Muntinlupa</h2>
+
+    <!-- iFrame Map Row -->
+    <table class="locations-table">
+      <tr>
+        <td class="branch-cell">
+          <iframe
+			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d743.9209312975084!2d121.06415569259839!3d14.576443600588114!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c9004c3c7697%3A0xe023d30a5b8d6363!2sBuffalo's%20Wings%20N'%20Things!5e0!3m2!1sen!2sph!4v1797302970102!5m2!1sen!2sph"
+			loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>Estancia East Wing,<br>Pasig City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.524672908268!2d121.08123847566313!3d14.626132485863325!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b9b3a592a4e3%3A0xd2a2f2ef1ecee5d6!2sBuffalo%20Wings%20%E2%80%98N%20Things!5e0!3m2!1sen!2sph!4v1797303064190!5m2!1sen!2sph" 
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>SM Marikina, Marikina City</p>
+        </td>
+
+        <td class="branch-cell">
+          <iframe 
+			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4346.012664902193!2d120.99551791398622!3d14.559943032583677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c9006a7da167%3A0xddf45eb2bff74758!2sBuffalo's%20Wings%20N'%20Things!5e0!3m2!1sen!2sph!4v1797303359567!5m2!1sen!2sph"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>Dominga St., Malate, Manila</p>
+        </td>
+		
+		<td class="branch-cell">
+          <iframe 
+			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3864.1846938640256!2d121.04007977565888!3d14.41651418604815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d1007fcf9009%3A0x35ec0e91564b1f0e!2sBuffalo's%20Wings%20N'%20Things!5e0!3m2!1sen!2sph!4v1797303487404!5m2!1sen!2sph"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <p>Festival Mall, Alabang,<br>Muntinlupa City</p>
+        </td>
+      </tr>
+    </table>
+  </main>
+
+
+<script>
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const mainMap = document.getElementById('mainMap');
+    const branchCells = document.querySelectorAll('.branch-cell');
+
+    // Filters the 4 table columns as you type in the search box
+    searchInput.addEventListener('input', function () {
+      const keyword = searchInput.value.toLowerCase();
+      branchCells.forEach(function (cell) {
+        const branchName = cell.innerText.toLowerCase();
+        // Uses standard table-cell display when matched, or hides it when not matched
+        cell.style.display = branchName.includes(keyword) ? 'table-cell' : 'none';
+      });
+    });
+
+    // Updates the main map below when the Search button or Enter key is pressed
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const query = searchInput.value.trim();
+      if (query !== '') {
+        mainMap.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      }
+    });
+  </script>
+</body>
+</html>
+
+<!-- By Xeon U. Coronado -->

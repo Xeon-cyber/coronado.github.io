@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacts</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    /* Top Banner with Food Background & Centered Logo */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background-image: url("Background.png");
+      background-size: cover;
+      background-position: center 22%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-banner img.brand-name {
+      max-height: 350px;
+      width: auto;
+      z-index: 2;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Red Navigation Bar */
+    .navbar {
+      background-color: #e62e2d;
+      width: 100%;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px 0 18px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-logo {
+      height: 35px;
+      width: auto;
+      display: block;
+      /* Helps blend the black background if using buffaloLogo.jpg directly */
+      mix-blend-mode: lighten;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s ease;
+    }
+
+    .navbar a:hover {
+      opacity: 0.85;
+    }
+
+    /* Dropdown styling for Menu and Order */
+    .dropdown {
+		position: relative;
+		display: inline-block;
+		padding: 12px 0; /* Expands the hover area vertically inside the navbar */
+	}
+
+	.dropdown-content {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		background-color: #ffffff;
+		min-width: 170px;
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+		border-radius: 4px;
+		z-index: 10;
+		padding: 6px 0;
+
+		/* Smooth hide/show with a slight delay so it doesn't vanish instantly */
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(4px);
+		transition: opacity 0.2s ease 0.15s, visibility 0.2s ease 0.15s, transform 0.2s ease 0.15s;
+	}
+
+	/* Invisible bridge covering any gap between the navbar and the dropdown */
+	.dropdown-content::before {
+		content: "";
+		position: absolute;
+		top: -12px;
+		left: 0;
+		width: 100%;
+		height: 12px;
+	}
+
+	.dropdown:hover .dropdown-content {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+		transition-delay: 0s; /* Opens immediately on hover */
+	}
+
+	.dropdown-content a {
+		color: #1d3f8a;
+		padding: 10px 16px;
+		display: block;
+		font-size: 15px;
+	}
+
+	.dropdown-content a:hover {
+		background-color: #f0f0f0;
+		opacity: 1;
+	}
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Styles the main royal-blue rounded card container */
+    .contact-container {
+      background-color: #0b41ad; /* Sets the deep royal blue background color */
+      width: 100%; /* Makes the container stretch across available space */
+      max-width: 900px; /* Stops the blue box from getting wider than 900px */
+      margin: 16px auto; /* Centers the blue box horizontally on the page */
+      border-radius: 14px; /* Rounds the four corners of the blue box */
+      padding: 40px 30px; /* Adds inner spacing inside the blue box */
+      color: #ffffff; /* Makes all text inside the container white by default */
+    }
+
+    /* Centers the content block inside the blue box while keeping text left-aligned */
+    .contact-inner {
+      width: 100%; /* Stretches up to the max-width below */
+      max-width: 560px; /* Keeps the icons and message box neatly aligned in the middle */
+      margin: 0 auto; /* Centers this inner block inside the blue container */
+    }
+
+    /* Styles the table holding the icons and social media links */
+    .social-table {
+      width: 100%; /* Stretches the table to match the inner block width */
+      border-collapse: separate; /* Allows vertical spacing between rows */
+      border-spacing: 0 22px; /* Adds 22px of space above/below each row */
+      margin-bottom: 18px; /* Adds space before the message box label */
+    }
+
+    /* Styles the left column containing each icon */
+    .icon-col {
+      width: 50px; /* Keeps the icon column narrow and fixed */
+      vertical-align: middle; /* Vertically centers the icon next to the text */
+    }
+
+    /* Styles each icon box/image */
+    .icon-col img {
+      width: 34px; /* Sets icon width */
+      height: 34px; /* Sets icon height */
+      display: block; /* Removes extra blank space underneath inline images */
+    }
+
+    /* Styles the right column containing the clickable link and email text */
+    .text-col {
+      vertical-align: middle; /* Vertically centers the text with the icon */
+      font-size: 16px; /* Sets readable text size */
+      font-weight: 700; /* Makes the text bold like the mockup */
+    }
+
+    /* Styles the clickable Facebook and Instagram links */
+    .text-col a {
+      color: #ffffff; /* Keeps the link text white instead of default browser blue/purple */
+      text-decoration: none; /* Removes the default underline */
+    }
+
+    /* Adds an underline when hovering over the links so users know they are clickable */
+    .text-col a:hover {
+      text-decoration: underline; /* Shows underline on mouse hover */
+    }
+
+    /* Styles the heading above the message box */
+    .message-label {
+      display: block; /* Places the label on its own line above the box */
+      font-size: 15px; /* Sets label text size */
+      font-weight: 700; /* Makes the label bold */
+      margin-bottom: 10px; /* Adds space between the label and the white textarea */
+    }
+
+    /* Styles the white rounded box that wraps the textarea and the Send button */
+    .message-box-wrapper {
+      background-color: #ffffff; /* Sets the white background */
+      border-radius: 12px; /* Rounds the corners of the white box */
+      padding: 16px; /* Adds inner padding around the text and button */
+    }
+
+    /* Styles the actual typing area inside the white box */
+    .message-box-wrapper textarea {
+      width: 100%; /* Makes the typing area fill the full width of the white box */
+      height: 150px; /* Sets the height of the message box */
+      border: none; /* Removes the default border so it blends into the white wrapper */
+      outline: none; /* Removes the highlight border when clicking inside to type */
+      resize: none; /* Prevents users from dragging the corner to resize the box */
+      font-size: 14px; /* Sets the size of the typed message */
+      color: #333333; /* Makes typed text dark gray */
+    }
+
+    /* Aligns the Send button to the bottom-right corner of the white box */
+    .send-row {
+      text-align: right; /* Pushes the Send button all the way to the right */
+      margin-top: 8px; /* Adds a small gap between the textarea and the button */
+    }
+
+    /* Styles the dark blue pill-shaped Send button */
+    .send-btn {
+      background-color: #003893; /* Matches the royal blue theme */
+      color: #ffffff; /* Makes the button text white */
+      border: none; /* Removes default button border */
+      border-radius: 999px; /* Rounds the button into a pill shape */
+      padding: 8px 28px; /* Gives the button comfortable inner spacing */
+      font-size: 14px; /* Sets button text size */
+      font-weight: 700; /* Makes button text bold */
+      cursor: pointer; /* Changes mouse pointer to a hand icon on hover */
+    }
+
+    /* Changes the Send button color when hovering the mouse over it */
+    .send-btn:hover {
+      background-color: #002766; /* Darkens the blue slightly on hover */
+    }
+	
+	/* Responsive adjustments for smaller screens */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 15px;
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .main-container {
+        padding: 16px 4%;
+      }
+    }
+	
+  </style>
+</head>
+<body>
+
+	<!-- Header Banner -->
+  <header class="hero-banner">
+    <img src="BuffaloWings.png" alt="Buffalo's Wings N' Things" class="brand-name" />
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html">
+        <img src="buffaloLogo.png" alt="Buffalo Logo" class="nav-logo" />
+      </a>
+      <a href="index.html">Home</a>
+    </div>
+
+    <div class="dropdown">
+      <a href="#MENU">Menu &#9662;</a>
+      <div class="dropdown-content">
+        <a href="flavorsPage.html">Flavors of Chicken</a>
+        <a href="wholeMenu.html">Whole Menu</a>
+        <a href="dealsPage.html">Promo Deals</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="#order">Order &#9662;</a>
+      <div class="dropdown-content">
+        <a href="deliveryPage.html">Delivery</a>
+		<a href="pickupPage.html">Pickup</a>
+      </div>
+    </div>
+
+    <a href="locationsPage.html">Locations</a>
+    <a href="contactPage.html">Contact</a>
+  </nav>
+
+  <div class="contact-container">
+    <div class="contact-inner">
+
+      <!-- Table to align icons and links cleanly -->
+      <table class="social-table">
+        <!-- Row 1: Facebook -->
+        <tr>
+          <td class="icon-col">
+            <img src="images/facebookIcon.png" alt="Facebook Icon" />
+          </td>
+          <td class="text-col">
+            <a href="https://www.facebook.com/bwntPH/" target="_blank">
+              Buffalo's Wings N' Things Official Facebook Page
+            </a>
+          </td>
+        </tr>
+
+        <!-- Row 2: Instagram -->
+        <tr>
+          <td class="icon-col">
+            <img src="images/instaIcon.png" alt="Instagram Icon" />
+          </td>
+          <td class="text-col">
+            <a href="https://www.instagram.com/bwntph/?hl=en" target="_blank">
+              Buffalo's Wings N' Things Official Instagram
+            </a>
+          </td>
+        </tr>
+
+        <!-- Row 3: Email -->
+        <tr>
+          <td class="icon-col">
+            <img src="images/emailIcon.png" alt="Email Icon" />
+          </td>
+          <td class="text-col">
+            buffalos@primehospitality.net
+          </td>
+        </tr>
+      </table>
+
+      <!-- Message Form: sends the user to the Thank You page on submit -->
+      <form action="thankyou.html" method="GET">
+        <label class="message-label" for="userMessage">
+          Send suggestions/comments/inquiries/concerns here:
+        </label>
+
+        <div class="message-box-wrapper">
+          <textarea 
+            id="userMessage" 
+            name="message" 
+            placeholder="Your message will be sent to our email..." 
+            required></textarea>
+
+          <div class="send-row">
+            <button type="submit" class="send-btn">Send</button>
+          </div>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+</body>
+</html>
+
+<!-- By Xeon U. Coronado -->
