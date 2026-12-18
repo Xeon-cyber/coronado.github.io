@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buffalo's Wings N' Things</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body { background-color: #f4f4f4; }
+    .hero-banner { position: relative; width: 100%; height: 180px; background-image: url("Background.png"); background-size: cover; background-position: center 22%; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+    .hero-banner img.brand-name { max-height: 350px; width: auto; z-index: 2; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35)); }
+    .navbar { background-color: #e62e2d; width: 100%; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px 0 18px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); }
+    .nav-left { display: flex; align-items: center; gap: 22px; }
+    .nav-logo { height: 35px; width: auto; display: block; mix-blend-mode: lighten; }
+    .navbar a { color: #ffffff; text-decoration: none; font-weight: 700; font-size: 28px; letter-spacing: 0.3px; transition: opacity 0.2s ease; }
+    .navbar a:hover { opacity: 0.85; }
+    .dropdown { position: relative; display: inline-block; padding: 12px 0; }
+    .dropdown-content { position: absolute; top: 100%; left: 0; background-color: #ffffff; min-width: 170px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2); border-radius: 4px; z-index: 10; padding: 6px 0; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.2s ease 0.15s, visibility 0.2s ease 0.15s, transform 0.2s ease 0.15s; }
+    .dropdown-content::before { content: ""; position: absolute; top: -12px; left: 0; width: 100%; height: 12px; }
+    .dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 0s; }
+    .dropdown-content a { color: #1d3f8a; padding: 10px 16px; display: block; font-size: 15px; }
+    .dropdown-content a:hover { background-color: #f0f0f0; opacity: 1; }
+    .main-container { padding: 16px 8%; }
+    .content-box { background-color: #0b41ad; width: 100%; min-height: 430px; border-radius: 8px; flex-direction: column; justify-content: center; align-items: center; padding: 16px 8%; text-align: center; color: #ffffff; font-size: 18px; font-weight: 700; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); overflow: hidden; }
+    .content-box a { text-decoration: none; color: #ffffff; }
+    .slideshow-container { width: 100%; max-width: 900px; position: relative; margin: auto; }
+    .mySlides img { display: block; width: 100%; height: 55vh; max-height: 480px; min-height: 220px; object-fit: cover; border-radius: 6px; }
+    .mySlides { display: none; }
+    .prev, .next { cursor: pointer; position: absolute; width: auto; margin-top: -22px; padding: 16px; color: white; font-weight: bold; font-size: 18px; transition: 0.6s ease; border-radius: 0 3px 3px 0; user-select: none; bottom: 14px; top: auto; transform: none; z-index: 5; }
+    .next { right: 20px; border-radius: 3px 0 0 3px; }
+    .prev { left: 20px; border-radius: 3px 0 0 3px; }
+    .prev:hover, .next:hover { background-color: rgba(0,0,0,0.8); }
+    .text { color: #f2f2f2; font-size: 15px; padding: 8px 12px; position: absolute; bottom: 8px; width: 100%; text-align: center; }
+    .numbertext { color: #f2f2f2; font-size: 12px; padding: 8px 12px; position: absolute; top: 0; }
+    .dot { cursor: pointer; height: 15px; width: 15px; margin: 0 2px; background-color: #bbb; border-radius: 50%; display: inline-block; transition: background-color 0.6s ease; }
+    .active, .dot:hover { background-color: #717171; }
+    .fade { animation-name: fade; animation-duration: 1.5s; }
+    @keyframes fade { from { opacity: .4 } to { opacity: 1 } }
+    @media (max-width: 768px) {
+      .navbar { padding: 8px 15px; flex-wrap: wrap; height: auto; }
+      .main-container { padding: 16px 4%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-banner">
+    <img src="BuffaloWings.png" alt="Buffalo's Wings N' Things" class="brand-name">
+  </header>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="homePage.html"><img src="buffaloLogo.png" alt="Buffalo Logo" class="nav-logo" /></a>
+      <a href="homePage.html">Home</a>
+    </div>
+    <div class="dropdown">
+      <a href="#MENU">Menu &#9662;</a>
+      <div class="dropdown-content">
+        <a href="flavorsPage.html">Flavors of Chicken</a>
+        <a href="wholeMenu.html">Whole Menu</a>
+        <a href="dealsPage.html">Promo Deals</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a href="#order">Order &#9662;</a>
+      <div class="dropdown-content">
+        <a href="deliveryPage.html">Delivery</a>
+        <a href="pickupPage.html">Pickup</a>
+      </div>
+    </div>
+    <a href="locationsPage.html">Locations</a>
+    <a href="contactPage.html">Contact</a>
+  </nav>
+
+  <main class="main-container">
+    <section class="content-box">
+      <h1 style="margin-top: 0; paint-order: stroke fill; -webkit-text-stroke: 4.5px red;">ABOUT US</h1><br>
+      <div class="slideshow-container">
+        <div class="mySlides fade"><div class="numbertext">1 / 5</div><img src="images/intro.gif" alt="Intro" style="width:100%"><div class="text">Buffalo Wings N' Things</div></div>
+        <div class="mySlides fade"><div class="numbertext">2 / 5</div><img src="images/team1.jpg" alt="Team Photo 1" style="width:100%"><div class="text">Team Photo 1</div></div>
+        <div class="mySlides fade"><div class="numbertext">3 / 5</div><img src="images/team2.jpg" alt="Team Photo 2" style="width:100%"><div class="text">Team Photo 2</div></div>
+        <div class="mySlides fade"><div class="numbertext">4 / 5</div><img src="images/team3.jpg" alt="Team Photo 3" style="width:100%"><div class="text">Team Photo 3</div></div>
+        <div class="mySlides fade"><div class="numbertext">5 / 5</div><img src="animatedPicture.gif" alt="Team Montage" style="width:100%"><div class="text">Team Montage</div></div>
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+      </div>
+      <br>
+      <div style="text-align:center">
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <span class="dot" onclick="currentSlide(5)"></span>
+      </div>
+      <br>
+      <p>Buffalo’s Wings N’ Things is a homegrown casual dining restaurant in the Philippines known for New York-style chicken wings, bold sauces, and all-American comfort food. Founded in April 2009 with its first location in the Ortigas area, the brand—operated by G2G All Spice Eatery Group Inc.—has steadily grown from a neighborhood hangout into a popular multi-branch chain across major malls and lifestyle hubs.
+      <br><br>Designed with a lively, laid-back atmosphere centered on sharing, the restaurant specializes in seasoned, breaded, deep-fried chicken wings and tenders tossed in signature sauces like New York’s Finest and Honey BBQ, alongside hearty American comfort sides. Offering accessible pricing that ranges from solo wing sets starting around ₱324 to large 24-piece multi-flavor trays at roughly ₱1,839, it has become a go-to spot for casual group meals and wing cravings nationwide. You can explore more of our story and updates on the <a href="https://www.facebook.com/bwntPH/"><i><u>Buffalo's Wings N' Things Facebook Page</u></i></a> or <a href="https://www.linkedin.com/company/buffalo's-wings-n'%E2%80%8B-things"><i><u>the Buffalo's Wings N' Things LinkedIn Profile.</u></i></a></p><br>
+    </section>
+  </main>
+
+  <script>
+    let slideIndex = 1;
+    showSlides(slideIndex);
+    function plusSlides(n) { showSlides(slideIndex += n); }
+    function currentSlide(n) { showSlides(slideIndex = n); }
+    function showSlides(n) {
+      let i;
+      let slides = document.getElementsByClassName("mySlides");
+      let dots = document.getElementsByClassName("dot");
+      if (n > slides.length) { slideIndex = 1 }
+      if (n < 1) { slideIndex = slides.length }
+      for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+      for (i = 0; i < dots.length; i++) { dots[i].className = dots[i].className.replace(" active", ""); }
+      slides[slideIndex-1].style.display = "block";
+      dots[slideIndex-1].className += " active";
+    }
+  </script>
+</body>
+</html>
+<!-- By Xeon U. Coronado -->
